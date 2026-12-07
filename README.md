@@ -1,14 +1,18 @@
-﻿# inpe-modelagem-eventos-fogo
+﻿# Modelagem e análise de eventos de fogo
+Tema 2 da seleção IC/IT do INPE. O [notebook executado](tema2.ipynb) compara agrupamentos de focos com cicatrizes mensais do AQ1km em um setor do Pantanal de Corumbá/MS. Em agosto de 2024, 194 focos formaram 20 eventos estimados. A área comum foi de 18,60 km² e a IoU foi de 0,3212.
 
-Tema 2 da seleção de bolsa IC/IT do INPE. Estrutura inicial para implementação incremental.
+![Concordância e divergências em Corumbá](docs/resultados/mapa.png)
 
-## Ambiente local
+Consulte a [tabela de métricas](docs/resultados/metricas.csv), os [polígonos em GeoPackage](docs/resultados/eventos.gpkg), as [decisões](docs/DECISOES.md), as [evidências](docs/EVIDENCIAS.md) e o [roteiro de apresentação](docs/ROTEIRO.md).
 
-Com Python 3.12, execute na raiz do repositório pelo PowerShell.
+## Reprodução
+Na raiz do repositório, execute no PowerShell com Python 3.12. O primeiro processamento baixa cerca de 360 MB de dados oficiais para data/. As execuções seguintes reutilizam os arquivos e verificam seus hashes. Para transferência manual, salve os dois arquivos indicados nas evidências em data/ com os nomes originais.
 
 ~~~powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m unittest discover -s tests -v
+.\.venv\Scripts\python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 tema2.ipynb
 ~~~
 
-O pacote Python fica em src/. Consulte [as decisões](docs/DECISOES.md) e [as verificações executadas](docs/EVIDENCIAS.md).
+O pacote analítico fica em src/. O notebook grava os produtos pequenos em docs/resultados/. O ambiente e os originais nacionais ficam fora do Git.

@@ -1,6 +1,9 @@
-﻿# Decisões
+﻿# Decisões metodológicas
 
-- Manter um repositório Git e um ambiente .venv exclusivos deste tema para permitir evolução independente.
-- Usar Python 3.12 e a biblioteca padrão nesta etapa. Adicionar dependências e notebooks quando houver uma necessidade concreta.
-- Reservar src/ para o pacote Python e docs/ para decisões e evidências.
-- Manter dados e saídas locais em data/ e outputs/, ignorados pelo Git. Registrar origem e versão dos dados ao iniciar a implementação.
+- Mantivemos o repositório, o ambiente Python 3.12 e o pacote em src/ independentes dos outros temas. As entradas nacionais ficam em data/ com verificação SHA-256. Os produtos leves acompanham o notebook.
+- Escolhemos uma janela fixa ao norte da sede de Corumbá, entre 57,65° e 57,25° O e entre 19,00° e 18,60° S. Esse recorte reproduzível inclui múltiplas cicatrizes e detecções, com escala adequada para inspecionar divergências no mapa. As conclusões se restringem à janela.
+- Interpretamos lat/lon do CSV como WGS 84 e lemos o CRS declarado do shapefile. Usamos WGS 84 / UTM 21S (EPSG:32721), zona que contém todo o recorte. O filtro inicial usa coordenadas geográficas. Distâncias, buffers e áreas usam metros na projeção local.
+- O algoritmo liga pares a até 2.000 m e 24 h inclusive. Componentes conexas admitem observações sucessivas, inclusive por sensores diferentes. A escala espacial equivale a duas resoluções nominais do AQ1km e a temporal acomoda revisitas ao longo de um dia. O segundo cenário reduz os limiares para 1.000 m e 12 h. Comparar os dois mede sensibilidade conjunta. A escolha antecedeu a IoU.
+- Mantivemos todos os sensores e os registros sem FRP. A mediana de FRP observada varia entre 5,4 para NOAA-20 e 79,65 para GOES-16, por exemplo. Usá-la como critério rígido de ligação favoreceria certos sensores. Um único fogo também pode ter observações repetidas.
+- Um buffer fixo de 500 m amplia a envoltória convexa antes do corte pela janela, gerando área positiva inclusive para pontos coincidentes ou colineares. Em grupos extensos a convexidade pode incluir áreas sem detecção. O buffer simplifica diferenças entre sensores.
+- A métrica considera a união de todas as estimativas e a união das cicatrizes mensais. A interseção dessas duas superfícies dividida pela sua união mede concordância de área. Observações de dias distintos podem coincidir espacialmente. O AQ1km tem resolução limitada e o atributo mensal não fornece a data de cada incêndio. Nuvens, revisitas, efeitos de borda e encadeamento limitam a interpretação.
