@@ -1,4 +1,4 @@
-﻿# Modelagem e análise de eventos de fogo
+# Modelagem e análise de eventos de fogo
 Tema 2 da seleção IC/IT do INPE. O [notebook executado](tema2.ipynb) compara agrupamentos de focos com cicatrizes mensais do AQ1km em um setor do Pantanal de Corumbá/MS. Em agosto de 2024, 194 focos formaram 20 eventos estimados. A área comum foi de 18,60 km² e a IoU foi de 0,3212.
 
 ![Concordância e divergências em Corumbá](docs/resultados/mapa.png)
@@ -16,3 +16,17 @@ py -3.12 -m venv .venv
 ~~~
 
 O pacote analítico fica em src/. O notebook grava os produtos pequenos em docs/resultados/. O ambiente e os originais nacionais ficam fora do Git.
+
+---
+
+Desenvolvido por Felipe Virginio
+
+Análise e Desenvolvimento de Sistemas · Geoprocessamento · Dados
+
+Documentação atualizada em 7 de dezembro de 2026
+
+Esta atualização do README contou com assistência de IA (OpenAI Codex).
+
+**Referência bibliográfica**
+
+VIRGINIO, Felipe. **Modelagem e análise de eventos de fogo**. GitHub, 2026. Disponível em: <https://github.com/fezleep/inpe-modelagem-eventos-fogo>. Acesso em: 7 dez. 2026.
