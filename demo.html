@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eventos de fogo em Corumbá</title><style>body{max-width:68rem;margin:auto;padding:2rem 5%;background:#fafaf5;color:#193c39;font:1rem/1.6 system-ui}h1,h2{font-family:Georgia,serif}img{width:100%;height:auto}a{color:#125c51}table{border-collapse:collapse}td,th{padding:.5rem;text-align:left;border-bottom:1px solid #abbdb7}section{overflow:auto}</style>
+<main><p>Pantanal · Agosto de 2024</p><h1>Eventos de fogo em Corumbá</h1>
+<p>Comparação entre polígonos estimados a partir de focos e cicatrizes mensais AQ1km. A janela ao norte da sede municipal abrange 57,65° a 57,25° O e 19,00° a 18,60° S.</p>
+<a href="docs/resultados/mapa.png"><img src="docs/resultados/mapa.png" alt="Mapa da concordância e das divergências entre eventos estimados e cicatrizes AQ1km. Abrir em tamanho original."></a>
+<section><h2>Concordância por cenário</h2><table><thead><tr><th>Cenário</th><th>Ligação entre focos</th><th>Eventos</th><th>Interseção</th><th>IoU</th></tr></thead><tbody>
+<tr><th>Principal</th><td>2 km · 24 h</td><td>20</td><td>18,60 km²</td><td>0,3212</td></tr><tr><th>Restrito</th><td>1 km · 12 h</td><td>29</td><td>17,77 km²</td><td>0,3208</td></tr></tbody></table></section>
+<p>IoU é a área de interseção dividida pela área de união. Os polígonos usam a envoltória convexa dos focos ligados e um buffer de 500 m.</p>
+<p><a href="docs/resultados/metricas.csv" download>Métricas completas (CSV)</a> · <a href="docs/resultados/eventos.gpkg" download>Polígonos (GeoPackage)</a></p>
+<h2>Limites da interpretação</h2><p>A referência mensal e a resolução do AQ1km limitam a identificação de incêndios individuais. Ligações sucessivas podem reunir focos distantes. A envoltória pode incluir áreas sem detecções. Os valores se aplicam à janela estudada.</p></main>

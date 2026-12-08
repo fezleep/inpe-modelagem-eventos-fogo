@@ -1,5 +1,9 @@
 # Modelagem Espacial de Eventos de Fogo
 
+## Demonstração no Windows
+
+Abra iniciar.bat ou demo.html na raiz. O navegador exibe o mapa e um resumo arredondado dos dois cenários publicados em agosto de 2024. Os links abrem o mapa original e permitem baixar o CSV e o GeoPackage. A demonstração funciona offline e dispensa Python. Se os resultados forem regenerados para outro cenário, revise o resumo da página.
+
 *Agrupamento de focos e avaliação de concordância com cicatrizes de área queimada*
 
 O [notebook executado](tema2.ipynb) compara os polígonos estimados a partir de focos de calor com as cicatrizes mensais do produto AQ1km em um setor do Pantanal ao norte da sede de Corumbá/MS.
