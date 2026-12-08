@@ -2,7 +2,7 @@
 
 ## Demonstração no Windows
 
-Abra iniciar.bat ou demo.html na raiz. O navegador exibe o mapa e um resumo arredondado dos dois cenários publicados em agosto de 2024. Os links abrem o mapa original e permitem baixar o CSV e o GeoPackage. A demonstração funciona offline e dispensa Python. Se os resultados forem regenerados para outro cenário, revise o resumo da página.
+Abra `iniciar.bat` ou `demo.html` na raiz. O seletor alterna os indicadores já processados dos cenários principal e restrito de agosto de 2024. O mapa mostra sempre o cenário principal. Use + e − para ampliar ou reduzir, arraste para explorar e selecione Ajustar para recuperar a vista inicial. A página inclui a legenda, as etapas do método e os downloads do CSV e do GeoPackage. Funciona offline e dispensa Python. Se os resultados forem regenerados, revise os valores publicados na página.
 
 *Agrupamento de focos e avaliação de concordância com cicatrizes de área queimada*
 

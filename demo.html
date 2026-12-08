@@ -1,10 +1,123 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eventos de fogo em Corumbá</title><style>body{max-width:68rem;margin:auto;padding:2rem 5%;background:#fafaf5;color:#193c39;font:1rem/1.6 system-ui}h1,h2{font-family:Georgia,serif}img{width:100%;height:auto}a{color:#125c51}table{border-collapse:collapse}td,th{padding:.5rem;text-align:left;border-bottom:1px solid #abbdb7}section{overflow:auto}</style>
-<main><p>Pantanal · Agosto de 2024</p><h1>Eventos de fogo em Corumbá</h1>
-<p>Comparação entre polígonos estimados a partir de focos e cicatrizes mensais AQ1km. A janela ao norte da sede municipal abrange 57,65° a 57,25° O e 19,00° a 18,60° S.</p>
-<a href="docs/resultados/mapa.png"><img src="docs/resultados/mapa.png" alt="Mapa da concordância e das divergências entre eventos estimados e cicatrizes AQ1km. Abrir em tamanho original."></a>
-<section><h2>Concordância por cenário</h2><table><thead><tr><th>Cenário</th><th>Ligação entre focos</th><th>Eventos</th><th>Interseção</th><th>IoU</th></tr></thead><tbody>
-<tr><th>Principal</th><td>2 km · 24 h</td><td>20</td><td>18,60 km²</td><td>0,3212</td></tr><tr><th>Restrito</th><td>1 km · 12 h</td><td>29</td><td>17,77 km²</td><td>0,3208</td></tr></tbody></table></section>
-<p>IoU é a área de interseção dividida pela área de união. Os polígonos usam a envoltória convexa dos focos ligados e um buffer de 500 m.</p>
-<p><a href="docs/resultados/metricas.csv" download>Métricas completas (CSV)</a> · <a href="docs/resultados/eventos.gpkg" download>Polígonos (GeoPackage)</a></p>
-<h2>Limites da interpretação</h2><p>A referência mensal e a resolução do AQ1km limitam a identificação de incêndios individuais. Ligações sucessivas podem reunir focos distantes. A envoltória pode incluir áreas sem detecções. Os valores se aplicam à janela estudada.</p></main>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelagem Espacial de Eventos de Fogo · Corumbá</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f5ef; color: #173a35; font: 1rem/1.5 "Segoe UI", sans-serif }
+main { max-width: 94rem; margin: auto; padding: clamp(18px,3vw,52px) }
+header { border-top: 4px solid #24584e; padding: 14px 0 20px }
+header p { margin: 0 }
+.place { font-weight: 650; color: #46645b }
+h1,h2,h3,p,dl,dd { margin: 0 }
+h1 { font: 500 clamp(2.2rem,3.7vw,4rem)/1.05 Georgia,serif; margin: 8px 0 12px }
+h2 { font: 500 1.65rem/1.2 Georgia,serif }
+h3,legend { font-size: 1.05rem; font-weight: 650 }
+.layout { display: grid; grid-template-columns: minmax(0,1.65fr) minmax(320px,1fr); gap: 20px; align-items: start }
+.panel { background: white; border: 1px solid #ccd5cc; border-radius: 12px; padding: clamp(16px,2vw,28px) }
+.maphead,.legend,.tools,.options { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.maphead { justify-content: space-between; margin-bottom: 14px }
+small,.note { color: #476258 }
+button,.options label { cursor: pointer; font: inherit; min-height: 44px; border: 1px solid #adbbb2; border-radius: 6px; background: white; color: inherit; padding: 8px 12px }
+button:disabled { opacity: .46; cursor: default }
+:focus-visible { outline: 3px solid #ac500e; outline-offset: 2px }
+#viewport { height: clamp(290px,43vh,540px); overflow: auto; container-type: size; background: #f1f3ee; border: 1px solid #d6dfd6 }
+#viewport img { display: block; width: calc(min(100cqw, 114.2857cqh) * var(--zoom,1)); height: auto; margin: auto }
+#viewport.enlarged { cursor: grab }
+#viewport.dragging { cursor: grabbing }
+.legend { gap: 8px 18px; margin: 12px 0 6px; font-size: .94rem }
+.legend span::before { content: ''; display: inline-block; width: .78em; height: .78em; margin-right: 6px; border-radius: 2px; background: var(--color) }
+a { color: #195e51; text-underline-offset: 3px }
+fieldset { border: 0; margin: 0; padding: 0 }
+legend { margin: 18px 0 8px }
+.options label { flex: 1; min-width: 125px; display: block }
+.options label:has(:checked) { background: #184e43; color: white }
+.options input { accent-color: #476c57 }
+.options small { display: block; padding-left: 24px; color: inherit }
+.note { margin: 12px 0 }
+dl { border-top: 1px solid #d5ded4 }
+dl div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #d5ded4 }
+dd { font-size: clamp(1.65rem,2.2vw,2.35rem); font-weight: 620; line-height: 1.2; font-variant-numeric: tabular-nums }
+dd small { font-size: 1rem }
+.downloads { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px }
+.method { margin: 24px 0 0 }
+ol { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; padding: 0; list-style-position: inside }
+li { border-top: 2px solid #93a99a; padding-top: 9px }
+li::marker { color: #597366 }
+li h3 { display: inline }
+li p { margin-top: 4px }
+@media(max-width:800px) { .layout,ol { grid-template-columns: 1fr } aside { grid-row: 1 } ol { gap: 12px } }
+</style>
+</head>
+<body><main>
+<header><p class="place">Pantanal · Corumbá (MS) · Agosto de 2024</p>
+<h1>Modelagem Espacial de Eventos de Fogo</h1>
+<p>Quanto da área estimada a partir de focos de calor coincide com as cicatrizes mensais ao norte da sede de Corumbá?</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="map-title">
+<div class="maphead"><div><h2 id="map-title">Concordância espacial</h2><p>Mapa do cenário principal · 2 km / 24 h</p></div>
+<div class="tools"><button id="less" aria-label="Reduzir mapa" disabled>−</button><button id="more" aria-label="Ampliar mapa">+</button><button id="reset" disabled>Ajustar</button></div></div>
+<div id="viewport" tabindex="0" role="region" aria-label="Mapa do cenário principal. Após ampliar, arraste ou use as setas para explorar.">
+<img src="docs/resultados/mapa.png" draggable="false" alt="Sobreposição dos eventos estimados e das cicatrizes AQ1km no setor de Corumbá, em coordenadas UTM 21S."></div>
+<div class="legend" aria-label="Legenda"><span style="--color:#603781">Concordância modelo e AQ1km</span><span style="--color:#56b4e9">Somente cicatriz AQ1km</span><span style="--color:#d55e00">Somente modelo</span></div>
+<small>Amplie e arraste para explorar. <a href="docs/resultados/mapa.png">Abrir mapa original</a></small>
+</section>
+<aside class="panel"><h2>Resultados por cenário</h2>
+<fieldset><legend>Ligação entre focos</legend><div class="options">
+<label><input type="radio" name="scenario" value="principal" checked> Principal <small>2 km / 24 h</small></label>
+<label><input type="radio" name="scenario" value="restrito"> Restrito <small>1 km / 12 h</small></label>
+</div></fieldset>
+<p class="note">Consulte os resultados já processados. O cenário restrito reduz pela metade a distância e o intervalo máximos entre pares de focos.</p>
+<dl aria-live="polite" aria-atomic="true">
+<div><dt>Eventos estimados</dt><dd id="events">20</dd></div>
+<div><dt>Área de interseção</dt><dd><span id="area">18,60</span> <small>km²</small></dd></div>
+<div><dt>Concordância (IoU)</dt><dd id="iou">0,3212</dd></div></dl>
+<p class="note">A IoU divide a área comum pela área coberta por pelo menos um dos produtos. Quanto maior o valor, maior a sobreposição.</p>
+<div class="downloads"><a href="docs/resultados/metricas.csv" download>Métricas (CSV)</a><a href="docs/resultados/eventos.gpkg" download>Polígonos (GeoPackage)</a></div></aside></div>
+<section class="method"><h2>Como funciona</h2><ol>
+<li><h3>Focos detectados</h3><p>Os satélites registram a posição e o horário dos focos de calor no recorte estudado.</p></li>
+<li><h3>Agrupamento espaço-temporal</h3><p>Focos ligados formam um evento. A envoltória do grupo recebe uma margem de 500 m.</p></li>
+<li><h3>Comparação com cicatrizes</h3><p>Os polígonos estimados são sobrepostos às cicatrizes mensais do AQ1km para medir a área comum.</p></li></ol>
+<p><strong>Limites da interpretação.</strong> Ligações sucessivas podem reunir focos distantes e incluir áreas sem detecção. A resolução do AQ1km e sua referência mensal limitam a identificação de incêndios individuais.</p></section>
+</main><script>
+// Valores arredondados de docs/resultados/metricas.csv.
+const results = { principal: ['20','18,60','0,3212'], restrito: ['29','17,77','0,3208'] };
+const byId = id => document.getElementById(id);
+function showScenario() {
+  const selected = document.querySelector('[name=scenario]:checked').value;
+  ['events','area','iou'].forEach((id,index) => { byId(id).textContent = results[selected][index]; });
+}
+document.querySelector('fieldset').addEventListener('change', showScenario);
+window.addEventListener('pageshow', showScenario);
+const viewport = byId('viewport');
+const scales = [1,1.5,2,3,4];
+let level = 0;
+function zoom(next) {
+  const x = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+  const y = (viewport.scrollTop + viewport.clientHeight / 2) / viewport.scrollHeight;
+  level = next;
+  viewport.style.setProperty('--zoom', scales[level]);
+  viewport.scrollLeft = x * viewport.scrollWidth - viewport.clientWidth / 2;
+  viewport.scrollTop = y * viewport.scrollHeight - viewport.clientHeight / 2;
+  viewport.classList.toggle('enlarged', level > 0);
+  byId('less').disabled = byId('reset').disabled = level === 0;
+  byId('more').disabled = level === scales.length - 1;
+}
+byId('more').onclick = () => zoom(level + 1);
+byId('less').onclick = () => zoom(level - 1);
+byId('reset').onclick = () => zoom(0);
+let drag;
+viewport.onpointerdown = event => {
+  if (!level || event.pointerType !== 'mouse' || event.button !== 0) return;
+  drag = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+  viewport.setPointerCapture(event.pointerId);
+  viewport.classList.add('dragging');
+};
+viewport.onpointermove = event => {
+  if (!drag) return;
+  viewport.scrollTo(drag.left + drag.x - event.clientX, drag.top + drag.y - event.clientY);
+};
+viewport.onlostpointercapture = () => { drag = null; viewport.classList.remove('dragging'); };
+</script></body></html>
