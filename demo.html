@@ -38,7 +38,7 @@ legend { margin: 18px 0 8px }
 .options small { display: block; padding-left: 24px; color: inherit }
 .note { margin: 12px 0 }
 dl { border-top: 1px solid #d5ded4 }
-dl div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #d5ded4 }
+dl div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #d5ded4 }
 dd { font-size: clamp(1.65rem,2.2vw,2.35rem); font-weight: 620; line-height: 1.2; font-variant-numeric: tabular-nums }
 dd small { font-size: 1rem }
 .downloads { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px }
@@ -71,13 +71,14 @@ li p { margin-top: 4px }
 </div></fieldset>
 <p class="note">Consulte os resultados já processados. O cenário restrito reduz pela metade a distância e o intervalo máximos entre pares de focos.</p>
 <dl aria-live="polite" aria-atomic="true">
+<div><dt>Focos de calor analisados:</dt><dd>194</dd></div>
 <div><dt>Eventos estimados</dt><dd id="events">20</dd></div>
 <div><dt>Área de interseção</dt><dd><span id="area">18,60</span> <small>km²</small></dd></div>
 <div><dt>Concordância (IoU)</dt><dd id="iou">0,3212</dd></div></dl>
 <p class="note">A IoU divide a área comum pela área coberta por pelo menos um dos produtos. Quanto maior o valor, maior a sobreposição.</p>
 <div class="downloads"><a href="docs/resultados/metricas.csv" download>Métricas (CSV)</a><a href="docs/resultados/eventos.gpkg" download>Polígonos (GeoPackage)</a></div></aside></div>
 <section class="method"><h2>Como funciona</h2><ol>
-<li><h3>Focos detectados</h3><p>Os satélites registram a posição e o horário dos focos de calor no recorte estudado.</p></li>
+<li><h3>Focos detectados</h3><p>A análise usou a posição e o horário de 194 focos de calor detectados por satélite em agosto de 2024, no recorte ao norte da sede de Corumbá/MS.</p></li>
 <li><h3>Agrupamento espaço-temporal</h3><p>Focos ligados formam um evento. A envoltória do grupo recebe uma margem de 500 m.</p></li>
 <li><h3>Comparação com cicatrizes</h3><p>Os polígonos estimados são sobrepostos às cicatrizes mensais do AQ1km para medir a área comum.</p></li></ol>
 <p><strong>Limites da interpretação.</strong> Ligações sucessivas podem reunir focos distantes e incluir áreas sem detecção. A resolução do AQ1km e sua referência mensal limitam a identificação de incêndios individuais.</p></section>
